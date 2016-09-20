@@ -6,6 +6,7 @@ Android framework层一共给我们提供了三种动画：属性动画，view�
 1. 属性动画    
 2. View动画    
 3. 帧动画    
+4. 自定义差值器
 
 
 关于动画部分的笔记主要参考了[Android Guide](https://developer.android.com/guide/topics/graphics/overview.html)。
