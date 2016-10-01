@@ -1,14 +1,77 @@
 Android的属性动画   
 ================   
-Android的属性动画允许你在某个特定的时间内通过多次改变一个对象的属性值来显示动画。  
+Android的属性动画允许你在某个特定的时间内通过多次改变一个对象的属性值来显示动画效果。  
 
-属性动画中经常用到的
+属性动画中经常用到的参数
 -----------------
 Duration：动画的持续时间，默认是300ms，可使用谷歌官方提供的android.R.integer.config_mediumAnimTime、config_longAnimTime、config_shortAnimTime，也可以自定义时间。   
 Time interpolation：时间差值器，主要用来定义某个属性值在duration期间的变化速率，默认是线性变化(LinearInterpolator)，
 可使用官方提供的差值器，也可以自定义差值器。   
 Repeat count and behavior:你可以指定动画的重复次数，可以是重复多次，也可以重复无限次（ValueAnimator.INFINITE），同时，你也可以指定动画如何重复，是从初始位置重新开始动画（ValueAnimator.RESTART），或者第i % 2 == 1次还原动画，第i % 2 == 0次从初始位置重新开始动画(ValueAnimator.REVERSE)。   
-Animator sets：你可以将多种不同类型动画进行组合，然后在一个view上显示所有动画（支持同时显示，连续显示，延迟显示）。
+Animator sets：你可以将多种不同类型动画进行组合，然后在一个view上显示所有动画（支持同时显示，连续显示，延迟显示）。 
+
+
+TypeEvaluator 和 Interpolators
+---------------------------------------
+TypeEvaluator:估值器，用来计算属性动画某个时刻的对应的具体属性值()  
+Interpolators:差值器，用来控制动画变化的快慢（比如匀速，加速，减速，变速）
+
+ValueAnimator
+-----------------
+ValueAnimator会根据你设置的属性值更改区间，在动画持续时间内逐渐把你设置的初始值更改到结束值。但是
+ValueAnimator并不会产生动画，只是计算出了需要设置的动画属性值，如果你想要产生动画效果，就要实现AnimatorUpdateListener，
+获取新的值并设置相应动画值。   
+
+如下代码所示
+ ```
+   private void startValueAnimation(){
+        int duration = getResources().getInteger(android.R.integer.config_longAnimTime);
+        ValueAnimator va =  ValueAnimator.ofInt(0, 200);
+        va.setDuration(duration);
+        //无效方法
+        va.setTarget(tv);
+        //设置重复的次数，实际执行动画的次数为重复的次数+1
+        va.setRepeatCount(1);
+        //设置重复的模式，由0 - 200 再由 200 - 0
+        va.setRepeatMode(ValueAnimator.REVERSE);
+        va.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            @Override
+            public void onAnimationUpdate(ValueAnimator animation) {
+                int value = (int)animation.getAnimatedValue();
+                Log.e("value", "value:" + value);
+                //通过更新tv的属性值达到动画效果
+                tv.setTranslationX(value);
+            }
+        });
+
+        va.start();
+    }
+```
+
+
+ObjectAnimator
+------------------------
+ 
+AnimatorSet
+--------------------------
+
+
+
+Animation Listeners
+---------------------------
+
+
+ViewPropertyAnimator和 Keyframe
+------------------------------------
+
+
+
+
+ViewGroups 布局更改动画
+---------------------------------------
+
+
+
 
 
 
