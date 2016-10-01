@@ -22,7 +22,7 @@ ValueAnimator会根据你设置的属性值更改区间，在动画持续时间�
 但是ValueAnimator并不会产生动画，只是计算出了需要设置的动画属性值。  
 如果你想要产生动画效果，就要实现AnimatorUpdateListener，获取新的值并设置相应动画值。    
 
-如下代码所示
+demo如下
  ```
    private void startValueAnimation(){
         int duration = getResources().getInteger(android.R.integer.config_longAnimTime);
@@ -51,7 +51,45 @@ ValueAnimator会根据你设置的属性值更改区间，在动画持续时间�
 
 ObjectAnimator
 ------------------------
- 
+ObjectAnimator是ValueAnimator的子类，他是在ValueAnimator的基础上添加了相应的动画实现，所以不需要你自己   
+专门再去实现相应的动画代码。    
+
+demo如下
+```
+    private void translateX(Button btn){
+        long duration = getResources().getInteger(android.R.integer.config_shortAnimTime);
+
+        // propertyName必须是view中的属性，ofXXX取决于propertyName属性的数据类型。
+//        ObjectAnimator oa = ObjectAnimator.ofFloat(btn, "translationX", 0, 2000);
+        ObjectAnimator oa = ObjectAnimator.ofFloat(btn, "alpha", 0, 1);
+        oa.setDuration(duration);
+        //平均速度差值器
+        oa.setInterpolator(new LinearInterpolator());
+
+        //重复次数，实际动画次数为重复次数+1
+        //如果值为ValueAnimator.INFINITE，则是无限次
+        oa.setRepeatCount(3);
+
+        //REVERSE效果是滑动到右边(第一次),滑动回原来位置(第一次重复)，滑动到右边(第二次重复)
+        //RESTART效果是滑动到右边(第一次),瞬间回到初始位置，滑动到右边(第一次重复),一直重复上一步骤
+        oa.setRepeatMode(ValueAnimator.REVERSE);
+
+        //api18添加的属性
+        oa.setAutoCancel(true);
+
+        oa.start();
+    }
+```
+使用ObjectAnimator必须满足的条件(在对象实例Object上作用propertyName属性产生动画)：   
+                                                        
+1. Object实例必须要有setPropertyName()方法。    
+如果没有的话，可以添加set()方法，或者通过包装类实现，或者使用ValueAnimator自己写相关的动画代码。   
+                                                                                    
+2. propertyName是什么数据类型的，就调用相应数据类型的ObjectAnimator静态方法生成ObjectAnimator实例。   
+比如上面的demo中translationX是float类型的变量，所以你只能调用ofFloat()方法生成ObjectAnimator实例。 
+                                                                    
+3. Object实例中必须要有getPropertyName()方法。
+
 AnimatorSet
 --------------------------
 
