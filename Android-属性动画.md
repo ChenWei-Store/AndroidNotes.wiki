@@ -18,9 +18,9 @@ Interpolators:差值器，用来控制动画变化的快慢（比如匀速，加
 
 ValueAnimator
 -----------------
-ValueAnimator会根据你设置的属性值更改区间，在动画持续时间内逐渐把你设置的初始值更改到结束值。但是
-ValueAnimator并不会产生动画，只是计算出了需要设置的动画属性值，如果你想要产生动画效果，就要实现AnimatorUpdateListener，
-获取新的值并设置相应动画值。   
+ValueAnimator会根据你设置的属性值更改区间，在动画持续时间内逐渐把你设置的初始值更改到结束值。  
+但是ValueAnimator并不会产生动画，只是计算出了需要设置的动画属性值。  
+如果你想要产生动画效果，就要实现AnimatorUpdateListener，获取新的值并设置相应动画值。    
 
 如下代码所示
  ```
