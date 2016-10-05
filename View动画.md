@@ -1,8 +1,12 @@
 简介
 ------------------------------------------
-View动画是作用于View上的渐变动画，它只支持平移，缩放，旋转和透明几种动画  
+View动画是作用于View上的渐变动画，它只支持平移，缩放，旋转和透明几种动画。你可以在一个view上执行1种动画，也可以组合动画  
 
-View动画的核心类在android.view.animation包中，几个主要的类是AlphaAnimation, RotateAnimation, ScaleAnimation, TranslateAnimation，AnimationSet（注意不是AnimatorSet） 
+View动画的核心类在android.view.animation包中，几个主要的类是AlphaAnimation, RotateAnimation, ScaleAnimation, TranslateAnimation，AnimationSet（注意不是AnimatorSet）   
+
+View动画经常在资源文件中定义，资源文件目录为res/anim/filename.xml
+详细内容见[view Animation Resource](https://developer.android.com/guide/topics/resources/animation-resource.html#View)
+
 view动画与属性动画区别
 -----------------------------------------------
 
