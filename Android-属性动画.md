@@ -201,6 +201,32 @@ demo如下
 ```
 Keyframes
 ---------------------------------------
+Keyframes是一组时间/值对，在动画的指定持续时间中，你可以通过指定时间参数把动画的持续时间分割成几段，  
+每一段动画都可以设置差值器和每一段的endPropertyValue。（时间值是0-1f之间的值）。
+
+demo如下
+```
+ private void animation(){
+        int duration = getResources().getInteger(android.R.integer.config_longAnimTime);
+
+        Keyframe kf = Keyframe.ofFloat(0.4f,100);
+
+        Keyframe kf2 = Keyframe.ofFloat(0.8f,300);
+        kf2.setInterpolator(new AccelerateDecelerateInterpolator());
+        Keyframe kf3 = Keyframe.ofFloat(1f,500);
+
+        PropertyValuesHolder pvh = PropertyValuesHolder.ofKeyframe("translationX", kf, kf2, kf3);
+
+        PropertyValuesHolder pvh2 = PropertyValuesHolder.ofKeyframe("translationY", kf, kf2, kf3);
+        ObjectAnimator oa = ObjectAnimator.ofPropertyValuesHolder(btn, pvh, pvh2);
+        oa.setRepeatCount(2);
+        oa.setRepeatMode(ValueAnimator.REVERSE);
+        oa.setDuration(duration);
+
+        oa.start();
+    }
+```
+
 
 Animation Listeners
 ---------------------------
