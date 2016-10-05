@@ -13,14 +13,25 @@ Animator sets：你可以将多种不同类型动画进行组合，然后在一�
 
 TypeEvaluator 和 Interpolators
 ---------------------------------------
-TypeEvaluator:估值器，用来计算属性动画某个时刻的对应的具体属性值()  
+TypeEvaluator:估值器，用来计算属性动画某个时刻的对应的具体属性值 
 Interpolators:差值器，用来控制动画变化的快慢（比如匀速，加速，减速，变速）
 
+常用的差值器：  
+AccelerateInterpolator　　　　　 加速，开始时慢中间加速  
+DecelerateInterpolator　　　 　　减速，开始时快然后减速  
+AccelerateDecelerateInterolator　先加速后减速，开始结束时慢，中间加速  
+AnticipateInterpolator　　　　　 反向 ，先向相反方向改变一段再加速播放  
+AnticipateOvershootInterpolator　 反向加回弹，先向相反方向改变，再加速播放  
+BounceInterpolator　　　　　　　 跳跃，快到目的值时值会跳跃  
+CycleIinterpolator　　　　　　　　循环，动画循环一定次数，值的改变为一正弦函数  
+LinearInterpolator　　　　　　　　线性，线性均匀改变  
+OvershottInterpolator　　　　　　 回弹，最后超出目的值然后缓慢改变到目的值    
+  
 ValueAnimator
 -----------------
 ValueAnimator会根据你设置的属性值更改区间，在动画持续时间内逐渐把你设置的初始值更改到结束值。  
 但是ValueAnimator并不会产生动画，只是计算出了需要设置的动画属性值。  
-如果你想要产生动画效果，就要实现AnimatorUpdateListener，获取新的值并设置相应动画值。    
+如果你想要产生动画效果，就要实现AnimatorUpdateListener，获取新的值并设置更新当前的最新值。    
 
 demo如下
  ```
@@ -60,8 +71,8 @@ demo如下
         long duration = getResources().getInteger(android.R.integer.config_shortAnimTime);
 
         // propertyName必须是view中的属性，ofXXX取决于propertyName属性的数据类型。
-//        ObjectAnimator oa = ObjectAnimator.ofFloat(btn, "translationX", 0, 2000);
-        ObjectAnimator oa = ObjectAnimator.ofFloat(btn, "alpha", 0, 1);
+        ObjectAnimator oa = ObjectAnimator.ofFloat(btn, "translationX", 0, 200);
+       // ObjectAnimator oa = ObjectAnimator.ofFloat(btn, "alpha", 0, 1);
         oa.setDuration(duration);
         //平均速度差值器
         oa.setInterpolator(new LinearInterpolator());
@@ -88,28 +99,71 @@ demo如下
 2. propertyName是什么数据类型的，就调用相应数据类型的ObjectAnimator静态方法生成ObjectAnimator实例。   
 比如上面的demo中translationX是float类型的变量，所以你只能调用ofFloat()方法生成ObjectAnimator实例。 
                                                                     
-3. Object实例中必须要有getPropertyName()方法。
+3. Object实例中必须要有getPropertyName()方法。   
+当你想从当前的位置开始动画时，可以设置一个PropertyValue值作为endPropertyValue值，而startPropertyValue是调用getPropertyName()方法获得的值。  
+ 
+4. 在有些时候，你需要在AnimatorUpdateListener监听器的 onAnimationUpdate()方法中调用invalidate() 方法来强制重绘界面。  
+
 
 AnimatorSet
 --------------------------
+当我们需要在某个对象上显示多个动画时，可以使用该类来实现。多个动画可以同时显示，可以按先后顺序执行动画。多个动画也可以在开始时延迟执行，（动画与动画间不能延迟执行）  
+
+demo如下
+```
+private void translateXY(Button btn){
+        int time = getResources().getInteger(android.R.integer.config_mediumAnimTime);
+
+        ObjectAnimator translateY = ObjectAnimator.ofFloat(btn,"translationY",0,400);
+        translateY.setRepeatCount(0);
+        translateY.setRepeatMode(ValueAnimator.REVERSE);
+
+        ObjectAnimator translateX = ObjectAnimator.ofFloat(btn,"translationX",0,400);
+        translateX.setRepeatCount(1);
+        translateX.setRepeatMode(ValueAnimator.REVERSE);
+
+        AnimatorSet as = new AnimatorSet();
+        as.setDuration(time);
+
+        //多个动画同时播放
+//        as.playTogether(translateX,translateY);
+        //2个动画同时播放
+//        as.play(translateX).with(translateY);
+        //translateX -> translateY
+//        as.play(translateY).after(translateX);
+        //translateY -> translateX
+//        as.play(translateY).before(translateX);
+        //在3000ms后执行动画translateY -> translateX
+//        as.play(translateY).after(3000).before(translateX);
 
 
+        as.setStartDelay(2000);
+        as.playTogether(translateY,translateX);
+        as.start();
+    }
+```
 
-Animation Listeners
----------------------------
 
 
 ViewPropertyAnimator和 Keyframe
 ------------------------------------
 
+Animation Listeners
+---------------------------
+与属性动画有关的监听器一共有3个。一个是在Animator value值更新时回调的接口AnimatorUpdateListener，一个是描述动画执行整个过程的接口AnimatorListener以及实现AnimatorListener接口的抽象类AnimatorListenerAdapter。  
 
+    
+AnimatorUpdateListener接口中只有一个方法onAnimationUpdate()，在Animator value值更新时回调。  
+AnimatorListener有四个方法，分别在动画启动，结束，取消执行，以及重复执行时回调相应的方法。  
+当我们只需要实现AnimatorListener某个方法时，可以实现AnimatorListenerAdapter代替实现AnimatorListener接口，如果你要实现AnimatorListener中的所有方法，那么使用AnimatorListener接口。
 
 
 ViewGroups 布局更改动画
 ---------------------------------------
 
 
-
+3.1简便写法
+-------------------------------------------
 
 
 
