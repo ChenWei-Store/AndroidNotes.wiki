@@ -7,7 +7,7 @@ Android的属性动画允许你在某个特定的时间内通过多次改变一�
 Duration：动画的持续时间，默认是300ms，可使用谷歌官方提供的android.R.integer.config_mediumAnimTime、config_longAnimTime、config_shortAnimTime，也可以自定义时间。   
 Time interpolation：时间差值器，主要用来定义某个属性值在duration期间的变化速率，默认是线性变化(LinearInterpolator)，
 可使用官方提供的差值器，也可以自定义差值器。   
-Repeat count and behavior:你可以指定动画的重复次数，可以是重复多次，也可以重复无限次（ValueAnimator.INFINITE），同时，你也可以指定动画如何重复，是从初始位置重新开始动画（ValueAnimator.RESTART），或者第i % 2 == 1次还原动画，第i % 2 == 0次从初始位置重新开始动画(ValueAnimator.REVERSE)。   
+Repeat count and behavior:你可以指定动画的重复次数，可以是重复多次，也可以重复无限次（ValueAnimator.INFINITE），同时，你也可以指定动画如何重复，是从初始位置重新开始动画（ValueAnimator.RESTART），或者第i % 2 == 1次反向执行动画，第i % 2 == 0次从初始位置重新开始动画(ValueAnimator.REVERSE)。   
 Animator sets：你可以将多种不同类型动画进行组合，然后在一个view上显示所有动画（支持同时显示，连续显示，延迟显示）。 
 
 
@@ -16,7 +16,15 @@ TypeEvaluator 和 Interpolators
 TypeEvaluator:估值器，用来计算属性动画某个时刻的对应的具体属性值 
 Interpolators:差值器，用来控制动画变化的快慢（比如匀速，加速，减速，变速）
 
-常用的差值器：  
+
+常见的估值器：  
+IntEvaluator：属性的值类型为int
+FloatEvaluator：属性的值类型为float
+ArgbEvaluator：属性的值类型为十六进制颜色值  
+TypeEvaluator：一个接口，可以通过实现该接口自定义Evaluator
+
+
+常见的差值器：  
 AccelerateInterpolator　　　　　 加速，开始时慢中间加速  
 DecelerateInterpolator　　　 　　减速，开始时快然后减速  
 AccelerateDecelerateInterolator　先加速后减速，开始结束时慢，中间加速  
@@ -107,7 +115,7 @@ demo如下
 
 AnimatorSet
 --------------------------
-当我们需要在某个对象上显示多个动画时，可以使用该类来实现。多个动画可以同时显示，可以按先后顺序执行动画。多个动画也可以在开始时延迟执行，（动画与动画间不能延迟执行）  
+当我们需要在某个或多个对象上组合动画时，可以使用该类来实现。多个动画可以同时播放，也可以按先后顺序播放动画。同时，多个动画也可以在开始后延迟几秒执行，（动画与动画间不能延迟执行）  
 
 demo如下
 ```
@@ -145,8 +153,54 @@ private void translateXY(Button btn){
 
 
 
-ViewPropertyAnimator和 Keyframe
+ViewPropertyAnimator
 ------------------------------------
+ViewPropertyAnimator是Android 3.1引入的类，他也可以实现同一个view同时播放不同的几个动画
+
+demo如下
+```
+  private void translateXY(Button button){
+        int duration = getResources().getInteger(android.R.integer.config_longAnimTime);
+
+        PropertyValuesHolder translationX =
+                PropertyValuesHolder.ofFloat("translationX",200);
+
+        PropertyValuesHolder translationY =
+                PropertyValuesHolder.ofFloat("translationY",200);
+
+        ObjectAnimator translateXY = ObjectAnimator.
+                ofPropertyValuesHolder(button,translationX, translationY);
+
+        translateXY.setDuration(duration);
+        translateXY.setRepeatCount(3);
+        translateXY.setRepeatMode(ObjectAnimator.REVERSE);
+
+        translateXY.start();
+    }
+```
+
+还有一种简便的写法,但这种写法不能直接设置重复次数和重复类型。
+
+demo如下
+```
+ private void translateXY2(Button button){
+        int duration = getResources().getInteger(android.R.integer.config_longAnimTime);
+
+        button.animate()
+                .translationX(200)
+                .translationY(200)
+                .setDuration(duration)
+                .setListener(new AnimatorListenerAdapter() {
+                    @Override
+                    public void onAnimationEnd(Animator animation) {
+                        super.onAnimationEnd(animation);
+                    }
+                })
+                .start();
+    }
+```
+Keyframes
+---------------------------------------
 
 Animation Listeners
 ---------------------------
@@ -158,12 +212,8 @@ AnimatorListener有四个方法，分别在动画启动，结束，取消执行�
 当我们只需要实现AnimatorListener某个方法时，可以实现AnimatorListenerAdapter代替实现AnimatorListener接口，如果你要实现AnimatorListener中的所有方法，那么使用AnimatorListener接口。
 
 
-ViewGroups 布局更改动画
----------------------------------------
 
 
-3.1简便写法
--------------------------------------------
 
 
 
