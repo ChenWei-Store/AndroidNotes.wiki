@@ -30,5 +30,8 @@ java代码：
   imgv.setBackgroundResource(R.drawable.drawable_anim_demo);
   ( (AnimationDrawable) imgv.getBackground() ).start();
 ```
-参考
+参考资料
+-----------------
+[Drawable Animation(API Resource Guide)](https://developer.android.com/guide/topics/resources/animation-resource.html#Frame)  
+[Drawable Resource(API Guide)](https://developer.android.com/guide/topics/graphics/drawable-animation.html)
 
