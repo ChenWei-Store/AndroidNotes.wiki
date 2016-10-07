@@ -20,4 +20,11 @@ Android提供了一些存储的选项供你去保存应用数据。选择哪种�
 外部存储分为公有的外部存储和私有的外部存储，公有的外部存储文件其他应用可以访问，私有的外部存储文件其他应用可以访问，但是这个目录下的文件对其他应用是无价值的。  
 内部存储的数据和私有的外部存储数据在卸载应用后会被删除，而公有的外部存储数据不会被删除。  
 
+SharedPreferences
+---------------------------------------------------
+SharedPreferences 可以保存和取出私有的键值对数据(值为booleans, floats, ints, longs, strings类型数据)  
+获取SharedPreferences实例：
+ 1. getSharedPreferences() 
+ 2. getPreferences() 
+
 
