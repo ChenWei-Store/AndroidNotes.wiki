@@ -22,7 +22,7 @@ Android提供了一些存储的选项供你去保存应用数据。选择哪种�
 
 SharedPreferences
 ---------------------------------------------------
-SharedPreferences 可以保存和取出私有的键值对数据(值为booleans, floats, ints, longs, strings类型数据)  
+SharedPreferences 可以保存和取出私有的键值对数据(值为booleans, floats, ints, longs, strings类型数据)，所有的sharedPreferences文件以xml格式存储    
 获取SharedPreferences实例：
  1. getSharedPreferences() 
  2. getPreferences() 
