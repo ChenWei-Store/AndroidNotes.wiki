@@ -6,7 +6,7 @@ Android framework层一共给我们提供了三种动画：属性动画，view�
 1. [属性动画](https://github.com/ChenWei-Store/AndroidNotes/wiki/Property-Animation)     
 2. [View动画](https://github.com/ChenWei-Store/AndroidNotes/wiki/View-Animation)    
 3. [帧动画](https://github.com/ChenWei-Store/AndroidNotes/wiki/Drawable-Animation)    
-4. 属性动画源码分析(包括TypedEvaluator与差值器)。
+
 
 
 
