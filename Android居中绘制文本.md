@@ -10,8 +10,8 @@ Leading : 两行文本之间推荐的额外距离，一般为0
 2.获取上述数值的方法:  
 创建Paint实例并设置textsize大小后，通过getFontMetrics()方法获取FontMetrics实例，该实例中存储了上面提到的数值.    
 `     
-mPaint.setTextSize(textSize);    
-Paint.FontMetrics fontMetrics= mPaint.getFontMetrics();    
+mPaint.setTextSize(textSize);         
+Paint.FontMetrics fontMetrics= mPaint.getFontMetrics();       
 `      
 3.水平居中   
 方法1：  
