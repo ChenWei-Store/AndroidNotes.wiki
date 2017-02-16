@@ -12,9 +12,9 @@ Leading : 两行文本之间推荐的额外距离，一般为0
 3.水平居中  
 方法1：  
 `  
-mPaint.setTextAlign(Paint.Align.CENTER);   
-` 
-方法2:先通过Paint实例获取文本宽度，然后进行相应的计算.通过下面的方法获取宽度  
+mPaint.setTextAlign(Paint.Align.CENTER);     
 `   
+方法2:先通过Paint实例获取文本宽度，然后进行相应的计算.通过下面的方法获取宽度  
+`    
 mPaint.measureText(string);  
-`  
+`   
