@@ -23,7 +23,7 @@ mPaint.setTextAlign(Paint.Align.CENTER);
 mPaint.measureText(string);    
 `   
 4竖直方向居中。   
-textHeight = -(descent - (-ascent + descent) / 2) = (-fontMetrics.ascent-fontMetrics.descent)/2;   
+textHeight = Math.abs((descent - (Math.abs(ascent) + descent) / 2)) = (fontMetrics.ascent-fontMetrics.descent)/2;   
 上式算出来的是当距离baseline的高度为textHeight 时，文本是竖直居中的.   
 
 5居中代码
