@@ -20,5 +20,9 @@ mPaint.setTextAlign(Paint.Align.CENTER);
 `   
 方法2:先通过Paint实例获取文本宽度，然后进行相应的计算.通过下面的方法获取宽度  
 `    
-mPaint.measureText(string);  
+mPaint.measureText(string);    
 `   
+4竖直方向居中。   
+textHeight = -(descent - (-ascent + descent) / 2) = (-fontMetrics.ascent-fontMetrics.descent)/2;   
+上式算出来的是当距离baseline的高度为textHeight 时，文本是竖直居中的.   
+
