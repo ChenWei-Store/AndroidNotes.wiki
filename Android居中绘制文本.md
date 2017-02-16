@@ -26,3 +26,11 @@ mPaint.measureText(string);
 textHeight = -(descent - (-ascent + descent) / 2) = (-fontMetrics.ascent-fontMetrics.descent)/2;   
 上式算出来的是当距离baseline的高度为textHeight 时，文本是竖直居中的.   
 
+5居中代码
+```  
+mPaint.setTextSize(textSize);   
+ Paint.FontMetrics fontMetrics= mPaint.getFontMetrics();    
+float textHeight = (-fontMetrics.ascent-fontMetrics.descent)/2;   
+canvas.drawText(showStr,0,textHeight,mPaint);    
+
+```  
