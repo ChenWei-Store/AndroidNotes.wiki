@@ -1,1 +1,1 @@
-xxx
+1.Android居中绘制文本
