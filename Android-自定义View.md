@@ -1,1 +1,1 @@
-1.Android居中绘制文本
+1.[Android居中绘制文本](https://github.com/ChenWei-Store/AndroidNotes/wiki/Android%E5%B1%85%E4%B8%AD%E7%BB%98%E5%88%B6%E6%96%87%E6%9C%AC)
