@@ -11,6 +11,13 @@ P(逻辑层):连接M和V层，将获取到的数据进行处理，然后传给V�
 Google专门有提供一个关于MVP的[专题Demo](https://github.com/googlesamples/android-architecture)，我们可以通过这一个专题来学习如何使用MVP。    
 首先，我们看一下最基本的一个demo：[todo‑mvp](https://github.com/googlesamples/android-architecture/tree/todo-mvp/)    
 ![](https://github.com/ChenWei-Store/AndroidNotes/blob/master/img/mvp_demo.png)   
+Contract：用于放置ViewInterface和PresenterInterface 
+ViewInterface:抽象出的与界面更新相关的接口   
+PresenterInterface:抽象出的与业务逻辑相关的接口     
+PresenterImpl:实现PresenterInterface，主要用过data层获取数据，处理获取到的数据，然后通过ViewInterface更新界面    
+Activity:用于管理Fragment以及创建PresenterImpl实例    
+Fragment:实现ViewInterface     
+
 
 
 
