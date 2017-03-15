@@ -21,6 +21,7 @@ Fragment:实现ViewInterface
 
 #####Todo-mvp-databinding
 在[[Todo-mvp-databinding](https://github.com/googlesamples/android-architecture/tree/todo-databinding/)]中,我们可以看到有2种写法。
+一种是
 
 
 
