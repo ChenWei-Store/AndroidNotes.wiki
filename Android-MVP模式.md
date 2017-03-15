@@ -20,7 +20,7 @@ Activity:用于管理Fragment以及创建PresenterImpl实例
 Fragment:实现ViewInterface     
 
 #####Todo-mvp-databinding
-在[https://github.com/googlesamples/android-architecture/tree/todo-databinding/](Todo-mvp-databinding)中,我们可以看到有2种写法
+在[[Todo-mvp-databinding](https://github.com/googlesamples/android-architecture/tree/todo-databinding/)]中,我们可以看到有2种写法。
 
 
 
