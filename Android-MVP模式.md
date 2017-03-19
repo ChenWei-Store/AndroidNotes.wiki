@@ -23,7 +23,7 @@ Fragment:实现ViewInterface
 在[[Todo-mvp-databinding](https://github.com/googlesamples/android-architecture/tree/todo-databinding/)]中,引入了谷歌写的一个数据绑定库databinding。同时，写法也稍有不同。一种是在业务逻辑比较简单的情况下，把Presenter直接传给布局，在布局中绑定view的事件和数据。另一种是使用ViewModel和ActionHandler来分离Presenter中的view事件和布局中要用到的数据绑定，然后将ViewModel和ActionHandler传给布局来绑定事件和数据。    
 
 ##### Todo-mvp-RxJava
-在[Todo-mvp-RxJava](https://github.com/googlesamples/android-architecture/tree/todo-mvp-rxjava/)中,只是使用了RxJava在presenter层处理业务逻辑。其他的并没有什么变化。    
+在[Todo-mvp-RxJava](https://github.com/googlesamples/android-architecture/tree/todo-mvp-rxjava/)中,只是使用了RxJava在presenter层处理业务逻辑。其他的一样。    
 
 
 
