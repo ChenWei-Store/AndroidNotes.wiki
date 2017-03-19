@@ -1,4 +1,4 @@
-### MVP简介     
+#### MVP简介     
 MVP是由MVC演化而来的一种架构。由于MVC的C层(Controller层，Activity/Fragment)同时承担了界面的更新和业务逻辑的处理，导致了C层过重，所以演化出了MVP架构来解决这个问题。在MVP架构中，Activity/Fragment只需要处理界面的更新操作，而业务逻辑专门由P层处理.
 
 ####MVP    
